@@ -1,1 +1,52 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
+
+@theme static {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  /* Dark palette is the default; Phase 5 will swap these values for light mode. */
+  --color-background: #101113;
+  --color-surface: #191b1f;
+  --color-elevated: #25282d;
+  --color-primary: #e9e7e1;
+  --color-secondary: #a1a39f;
+  --color-muted: #73777d;
+  --color-border: #30343a;
+  --color-accent: #3978e8;
+
+  --container-content: 80rem;
+  --radius-card: 0.625rem;
+  --radius-control: 0.5rem;
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8.75rem);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-background);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
