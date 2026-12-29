@@ -16,7 +16,7 @@ function Footer() {
             to="/"
             className="font-display text-lg font-semibold text-primary"
           >
-            NK.
+            NK<span className="text-accent">.</span>
           </Link>
           <nav
             aria-label="Footer"
