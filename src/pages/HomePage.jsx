@@ -1,9 +1,18 @@
+import Hero from '../components/home/Hero'
+import SelectedWork from '../components/home/SelectedWork'
+import Capabilities from '../components/home/Capabilities'
+import AboutPreview from '../components/home/AboutPreview'
+import ContactCta from '../components/home/ContactCta'
+
 function HomePage() {
   return (
-    <section>
-      <h1 className="font-display text-3xl font-semibold">Home</h1>
-      <p className="mt-2 text-secondary">Home page placeholder.</p>
-    </section>
+    <div className="flex flex-col gap-section">
+      <Hero />
+      <SelectedWork />
+      <Capabilities />
+      <AboutPreview />
+      <ContactCta />
+    </div>
   )
 }
 
