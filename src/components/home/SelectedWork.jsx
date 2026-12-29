@@ -1,20 +1,6 @@
 import { Link } from 'react-router'
 import ProjectCard from '../work/ProjectCard'
-
-const placeholderProjects = [
-  {
-    slug: 'project-one',
-    category: 'Project category placeholder',
-    title: 'Project title placeholder 01',
-    summary: 'Short project description placeholder.',
-  },
-  {
-    slug: 'project-two',
-    category: 'Project category placeholder',
-    title: 'Project title placeholder 02',
-    summary: 'Short project description placeholder.',
-  }
-]
+import { placeholderProjects } from '../../data/placeholderProjects'
 
 function SelectedWork() {
   return (
@@ -38,7 +24,7 @@ function SelectedWork() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {placeholderProjects.map((project) => (
+        {placeholderProjects.slice(0, 2).map((project) => (
           <ProjectCard key={project.slug} {...project} />
         ))}
       </div>
