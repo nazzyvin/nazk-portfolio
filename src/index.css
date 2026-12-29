@@ -26,6 +26,18 @@
   --spacing-section: clamp(4rem, 2.5rem + 6vw, 8.75rem);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-elevated: #e9edf3;
+  --color-primary: #171b24;
+  --color-secondary: #525d6b;
+  --color-muted: #7c8795;
+  --color-border: #dce2ea;
+  --color-accent: #245fc0;
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -48,5 +60,27 @@
   h5,
   h6 {
     font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    *,
+    ::before,
+    ::after {
+      transition-property:
+        color, background-color, border-color, outline-color, fill, stroke;
+      transition-duration: 200ms;
+      transition-timing-function: ease;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
