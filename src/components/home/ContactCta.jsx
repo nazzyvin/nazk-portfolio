@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { profile } from '../../data/profile'
 
 function ContactCta() {
   return (
@@ -11,12 +12,11 @@ function ContactCta() {
           id="contact-cta-heading"
           className="font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl"
         >
-          Contact
+          {profile.contact.heading}
         </h2>
         <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-          Contact prompt placeholder.
+          {profile.contact.copy}
         </p>
-
         <Link
           to="/contact"
           className="inline-flex items-center justify-center rounded-control bg-accent px-5 py-3 text-sm font-medium text-background hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

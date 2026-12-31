@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { profile } from '../../data/profile'
 
 function Hero() {
   return (
@@ -8,16 +9,16 @@ function Hero() {
     >
       <div className="flex flex-col items-start gap-5 lg:col-span-7">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-          Hero label placeholder
+          {profile.title}
         </p>
         <h1
           id="hero-heading"
           className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl xl:text-6xl"
         >
-          Hero headline placeholder
+          {profile.hero.headline}
         </h1>
         <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-          Short introduction placeholder.
+          {profile.hero.intro}
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -25,15 +26,19 @@ function Hero() {
             to="/work"
             className="inline-flex items-center justify-center rounded-control bg-accent px-5 py-3 text-sm font-medium text-background hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            Explore Work
+            EXPLORE MY WORK
           </Link>
           <Link
             to="/about"
             className="inline-flex items-center justify-center rounded-control border border-border bg-surface px-5 py-3 text-sm font-medium text-primary hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            About Me
+            MORE ABOUT ME
           </Link>
         </div>
+
+        <p className="font-mono text-xs tracking-[0.12em] text-muted">
+          {profile.hero.supportingLine}
+        </p>
       </div>
 
       <div

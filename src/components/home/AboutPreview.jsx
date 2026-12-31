@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { profile } from '../../data/profile'
 
 function AboutPreview() {
   return (
@@ -17,10 +18,10 @@ function AboutPreview() {
 
       <div className="flex flex-col items-start gap-5 lg:col-span-7">
         <p className="max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
-          About paragraph placeholder one.
+          {profile.about.intro}
         </p>
         <p className="max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
-          About paragraph placeholder two.
+         {profile.about.paragraphs[0]}
         </p>
         <Link
           to="/about"
