@@ -1,9 +1,9 @@
 import { Link, useParams } from 'react-router'
-import { placeholderProjects } from '../data/placeholderProjects'
+import { projects } from '../data/projects'
 
 function ProjectPage() {
   const { slug } = useParams()
-  const project = placeholderProjects.find((item) => item.slug === slug)
+  const project = projects.find((item) => item.slug === slug)
 
   if (!project) {
     return (

@@ -1,5 +1,5 @@
 import ProjectCard from '../components/work/ProjectCard'
-import { placeholderProjects } from '../data/placeholderProjects'
+import { projects } from '../data/projects'
 import { useSearchParams } from 'react-router'
 
 function WorkPage() {
@@ -7,17 +7,15 @@ function WorkPage() {
 
   const requestedCategory = searchParams.get('category')
   const categories = [
-    ...new Set(placeholderProjects.map((project) => project.category)),
+    ...new Set(projects.map((project) => project.category)),
   ]
   const activeCategory = categories.includes(requestedCategory)
     ? requestedCategory
     : 'All'
-    const filteredProjects =
-      activeCategory === 'All'
-        ? placeholderProjects
-        : placeholderProjects.filter(
-            (project) => project.category === activeCategory,
-          )
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeCategory)
 
   return (
     <section
@@ -68,7 +66,7 @@ function WorkPage() {
           aria-live="polite"
           className="font-mono text-xs uppercase tracking-[0.18em] text-muted"
         >
-          Showing {filteredProjects.length} of {placeholderProjects.length} projects
+          Showing {filteredProjects.length} of {projects.length} projects
         </p>
       </div>
 
