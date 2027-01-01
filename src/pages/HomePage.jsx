@@ -1,7 +1,7 @@
 import Reveal from '../components/ui/Reveal'
 import Hero from '../components/home/Hero'
 import SelectedWork from '../components/home/SelectedWork'
-import Capabilities from '../components/home/Capabilities'
+import Skills from '../components/home/Skills'
 import AboutPreview from '../components/home/AboutPreview'
 import ContactCta from '../components/home/ContactCta'
 
@@ -13,7 +13,7 @@ function HomePage() {
         <SelectedWork />
       </Reveal>
       <Reveal>
-        <Capabilities />
+        <Skills />
       </Reveal>
       <Reveal>
         <AboutPreview />

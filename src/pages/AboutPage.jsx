@@ -1,4 +1,5 @@
 import { profile } from '../data/profile'
+import { Download } from 'lucide-react'
 
 function AboutPage() {
   return (
@@ -10,6 +11,16 @@ function AboutPage() {
         <p className="max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
           {profile.about.intro}
         </p>
+        <a
+          href="/cv/naz-k-vincent-resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Download CV — Naz-k Vincent (PDF, opens in a new tab)"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-control border border-border bg-surface px-5 py-3 text-sm font-medium text-primary hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Download CV
+          <Download size={16} aria-hidden="true" />
+        </a>
       </header>
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
         <section
