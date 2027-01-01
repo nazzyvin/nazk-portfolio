@@ -1,8 +1,9 @@
-import { Link, NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Container from './Container'
 import { socialLinks } from '../../data/socialLinks'
 import SocialIcon from '../ui/SocialIcon'
 import { ArrowUp } from 'lucide-react'
+import { isNavLinkActive } from '../../utils/navActive'
 
 const footerLinks = [
   { to: '/', label: 'Home' },
@@ -12,6 +13,8 @@ const footerLinks = [
 ]
 
 function Footer() {
+  const location = useLocation()
+
   return (
     <footer className="border-t border-border">
       <Container>
@@ -26,32 +29,26 @@ function Footer() {
             aria-label="Footer"
             className="flex items-center gap-5 text-sm text-secondary"
           >
-            {footerLinks.map((link) =>
-              link.section ? (
+            {footerLinks.map((link) => {
+              const isActive = isNavLinkActive(link, location)
+
+              return (
                 <Link
                   key={link.label}
                   to={link.to}
-                  className="rounded-control text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                  aria-current={
+                    isActive ? (link.section ? 'location' : 'page') : undefined
+                  }
+                  className={`rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                    isActive
+                      ? 'text-accent underline decoration-2 underline-offset-4'
+                      : 'text-secondary hover:text-accent'
+                  }`}
                 >
                   {link.label}
                 </Link>
-              ) : (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                      isActive
-                        ? 'text-accent'
-                        : 'text-secondary hover:text-accent'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ),
-            )}
+              )
+            })}
           </nav>
         </div>
         <div className="flex flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">

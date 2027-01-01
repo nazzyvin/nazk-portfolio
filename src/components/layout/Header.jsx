@@ -1,8 +1,9 @@
-import { Link, NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Container from './Container'
 import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from '../../theme/ThemeContext'
+import { isNavLinkActive } from '../../utils/navActive'
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -15,6 +16,7 @@ const navLinks = [
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
+  const location = useLocation()
   const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
@@ -49,30 +51,26 @@ function Header() {
               aria-label="Primary"
               className="hidden items-center gap-5 text-sm font-medium md:flex"
             >
-              {navLinks.map((link) =>
-                link.section ? (
+              {navLinks.map((link) => {
+                const isActive = isNavLinkActive(link, location)
+
+                return (
                   <Link
                     key={link.label}
                     to={link.to}
-                    className="text-secondary hover:text-primary"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    end={link.to === '/'}
-                    className={({ isActive }) =>
+                    aria-current={
+                      isActive ? (link.section ? 'location' : 'page') : undefined
+                    }
+                    className={
                       isActive
                         ? 'text-accent underline decoration-2 underline-offset-4'
                         : 'text-secondary hover:text-primary'
                     }
                   >
                     {link.label}
-                  </NavLink>
-                ),
-              )}
+                  </Link>
+                )
+              })}
             </nav>
 
             <button
@@ -118,34 +116,27 @@ function Header() {
           className="absolute right-0 top-full z-50 w-64 max-w-[calc(100vw-1.5rem)] border-b border-l border-border bg-surface p-3 text-sm font-medium shadow-md animate-menu-in motion-reduce:animate-none md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {navLinks.map((link) =>
-              link.section ? (
+            {navLinks.map((link) => {
+              const isActive = isNavLinkActive(link, location)
+
+              return (
                 <Link
                   key={link.label}
                   to={link.to}
                   onClick={() => setIsMenuOpen(false)}
-                  className="rounded-control px-3 py-2.5 text-secondary hover:text-primary"
+                  aria-current={
+                    isActive ? (link.section ? 'location' : 'page') : undefined
+                  }
+                  className={`rounded-control px-3 py-2.5 ${
+                    isActive
+                      ? 'bg-elevated text-accent underline decoration-2 underline-offset-4'
+                      : 'text-secondary hover:text-primary'
+                  }`}
                 >
                   {link.label}
                 </Link>
-              ) : (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === '/'}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `rounded-control px-3 py-2.5 ${
-                      isActive
-                        ? 'bg-elevated text-accent underline decoration-2 underline-offset-4'
-                        : 'text-secondary hover:text-primary'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              ),
-            )}
+              )
+            })}
           </div>
         </nav>
       )}
