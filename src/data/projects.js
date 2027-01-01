@@ -16,7 +16,7 @@ export const projects = [
       'Bootstrap',
     ],
     repository: 'https://github.com/nazzyvin/todo-app',
-    liveUrl: null,
+    liveUrl: 'https://blueflow.pythonanywhere.com/',
     caseStudy: {
       overview: [
         'BlueFlow is a full-stack task management application built to help users organise their work through multiple task lists and individual tasks. It combines a Django REST Framework backend with a JavaScript and Bootstrap frontend.',

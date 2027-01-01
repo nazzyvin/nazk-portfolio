@@ -1,5 +1,6 @@
 import ProjectCard from '../components/work/ProjectCard'
 import { projects } from '../data/projects'
+import { profile } from '../data/profile'
 import { useSearchParams } from 'react-router'
 
 function WorkPage() {
@@ -30,7 +31,7 @@ function WorkPage() {
           Work
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
-          Work page introduction placeholder.
+          {profile.positioning}
         </p>
       </div>
       <div className="flex flex-col gap-4">
