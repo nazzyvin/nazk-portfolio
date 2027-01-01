@@ -54,5 +54,6 @@ export const profile = {
   contact: {
     heading: 'Have something worth building?',
     copy: "I'm open to opportunities, collaborations, and conversations around software development. If you have an interesting idea or would like to work together, feel free to reach out.",
+    email: 'nazkvin@gmail.com',
   },
 }

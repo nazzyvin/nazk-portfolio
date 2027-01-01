@@ -9,7 +9,7 @@ const navLinks = [
   { to: '/work', label: 'Work' },
   { to: '/#skills', label: 'Skills', section: true },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/#contact', label: 'Contact', section: true },
 ]
 
 function Header() {

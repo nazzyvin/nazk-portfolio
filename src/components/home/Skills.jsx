@@ -1,58 +1,10 @@
 import { skillGroups } from '../../data/skills'
-import { useEffect, useRef } from 'react'
-import { useLocation } from 'react-router'
+import { useRef } from 'react'
+import { useSectionScroll } from '../../hooks/useSectionScroll'
 
 function Skills() {
   const sectionRef = useRef(null)
-  const { hash, key } = useLocation()
-
-  useEffect(() => {
-    if (hash !== '#skills') return
-
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    const getTargetTop = () => {
-      const section = sectionRef.current
-      if (!section) return null
-
-      const header = document.querySelector('header')
-      const offset = (header?.getBoundingClientRect().height ?? 0) + 24
-
-      let documentTop = 0
-      let element = section
-      while (element) {
-        documentTop += element.offsetTop
-        element = element.offsetParent
-      }
-
-      return documentTop - offset
-    }
-
-    const scrollToSkills = () => {
-      const target = getTargetTop()
-      if (target === null) return
-
-      window.scrollTo({
-        top: target,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      })
-    }
-
-    const frame = requestAnimationFrame(scrollToSkills)
-    const settleTimer = window.setTimeout(() => {
-      const target = getTargetTop()
-      if (target !== null && Math.abs(window.scrollY - target) <= 100) {
-        scrollToSkills()
-      }
-    }, 900)
-
-    return () => {
-      cancelAnimationFrame(frame)
-      window.clearTimeout(settleTimer)
-    }
-  }, [hash, key])
+  useSectionScroll(sectionRef, '#skills')
 
   return (
     <section

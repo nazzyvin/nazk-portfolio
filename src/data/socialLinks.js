@@ -20,9 +20,3 @@ const email = {
 }
 
 export const socialLinks = [github, linkedin, email]
-
-export const contactLinks = [
-  { ...email, value: 'nazkvin@gmail.com' },
-  { ...github, value: 'github.com/nazzyvin' },
-  { ...linkedin, value: 'linkedin.com/in/nazkvincent89' },
-]

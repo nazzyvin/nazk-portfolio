@@ -8,7 +8,7 @@ const footerLinks = [
   { to: '/', label: 'Home' },
   { to: '/work', label: 'Work' },
   { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/#contact', label: 'Contact', section: true },
 ]
 
 function Footer() {
@@ -26,22 +26,32 @@ function Footer() {
             aria-label="Footer"
             className="flex items-center gap-5 text-sm text-secondary"
           >
-            {footerLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) =>
-                  `rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                    isActive
-                      ? 'text-accent'
-                      : 'text-secondary hover:text-accent'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {footerLinks.map((link) =>
+              link.section ? (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  className="rounded-control text-secondary hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    `rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                      isActive
+                        ? 'text-accent'
+                        : 'text-secondary hover:text-accent'
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ),
+            )}
           </nav>
         </div>
         <div className="flex flex-col gap-4 border-t border-border py-6 sm:flex-row sm:items-center sm:justify-between">
