@@ -19,6 +19,7 @@
   --color-muted: #73777d;
   --color-border: #30343a;
   --color-accent: #3978e8;
+  --color-amber: #f2b257;
 
   --container-content: 80rem;
   --radius-card: 0.625rem;
@@ -48,6 +49,7 @@
   --color-muted: #7c8795;
   --color-border: #dce2ea;
   --color-accent: #245fc0;
+  --color-amber: #9a5b00;
 }
 
 @layer base {

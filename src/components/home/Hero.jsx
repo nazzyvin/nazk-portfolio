@@ -1,7 +1,19 @@
 import { Link } from 'react-router'
+import { motion, useReducedMotion } from 'motion/react'
 import { profile } from '../../data/profile'
 
+const underlinePath = {
+  d: 'M 10 11 C 48 6, 92 14, 138 9 S 196 13, 210 8',
+  fill: 'none',
+  stroke: 'var(--color-amber)',
+  strokeWidth: 3,
+  strokeLinecap: 'round',
+  vectorEffect: 'non-scaling-stroke',
+}
+
 function Hero() {
+  const reduceMotion = useReducedMotion()
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -11,12 +23,64 @@ function Hero() {
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
           {profile.title}
         </p>
-        <h1
-          id="hero-heading"
-          className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl xl:text-6xl"
-        >
-          {profile.hero.headline}
-        </h1>
+        {reduceMotion ? (
+          <h1
+            id="hero-heading"
+            className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl xl:text-6xl"
+          >
+            {profile.hero.headline.beforeUnderline}
+            <span className="relative inline-block whitespace-nowrap pb-[0.22em]">
+              {profile.hero.headline.underline}
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 220 20"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute bottom-0 left-0 h-[0.2em] w-full overflow-visible"
+              >
+                <path {...underlinePath} />
+              </svg>
+            </span>{' '}
+            <span className="block">{profile.hero.headline.secondLine}</span>
+          </h1>
+        ) : (
+          <h1
+            id="hero-heading"
+            className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-primary sm:text-5xl xl:text-6xl"
+          >
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+            >
+              {profile.hero.headline.beforeUnderline}
+              <span className="relative inline-block whitespace-nowrap pb-[0.22em]">
+                {profile.hero.headline.underline}
+                <motion.svg
+                  aria-hidden="true"
+                  focusable="false"
+                  viewBox="0 0 220 20"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute bottom-0 left-0 h-[0.2em] w-full overflow-visible"
+                  initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                  animate={{ clipPath: 'inset(0 0% 0 0)' }}
+                  transition={{ duration: 0.6, delay: 0.6, ease: 'easeOut' }}
+                >
+                  <path {...underlinePath} />
+                </motion.svg>
+              </span>
+            </motion.span>{' '}
+            <motion.span
+              className="block"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.2, ease: 'easeOut' }}
+            >
+              {profile.hero.headline.secondLine}
+            </motion.span>
+          </h1>
+        )}
         <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
           {profile.hero.intro}
         </p>

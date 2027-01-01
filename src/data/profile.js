@@ -4,7 +4,11 @@ export const profile = {
   positioning:
     'Full-stack developer with a backend-focused foundation, building web applications and REST APIs with Python and JavaScript.',
   hero: {
-    headline: 'Building useful things for the web.',
+    headline: {
+      beforeUnderline: 'Building ',
+      underline: 'useful things',
+      secondLine: 'for the web.',
+    },
     intro:
       "I'm a full-stack developer with a foundation in backend engineering and an interest in building thoughtful, functional web applications. I work with Python and JavaScript, bringing together backend logic and frontend experiences to create software that solves practical problems.",
     supportingLine:
