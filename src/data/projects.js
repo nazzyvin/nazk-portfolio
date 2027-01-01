@@ -135,7 +135,7 @@ export const projects = [
     category: 'Backend',
     summary:
       'A completed learning project exploring REST API development with Python and FastAPI. It models a simple library system with API routes for managing users, books and borrowing records.',
-    image: null,
+    image: '/projects/library-management-api.png',
     technologies: ['Python', 'FastAPI', 'Pydantic'],
     repository: 'https://github.com/nazzyvin/python_project/tree/main/library_api',
     liveUrl: null,

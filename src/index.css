@@ -75,6 +75,9 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
     *,
     ::before,
     ::after {
@@ -86,6 +89,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html,
     *,
     ::before,
     ::after {
