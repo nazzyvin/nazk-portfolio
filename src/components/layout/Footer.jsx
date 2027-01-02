@@ -3,6 +3,8 @@ import Container from './Container'
 import { socialLinks } from '../../data/socialLinks'
 import SocialIcon from '../ui/SocialIcon'
 import { ArrowUp } from 'lucide-react'
+import { useHomeNavigation } from '../../hooks/useHomeNavigation'
+import { useHomeActiveSection } from '../../hooks/useHomeActiveSection'
 import { isNavLinkActive } from '../../utils/navActive'
 
 const footerLinks = [
@@ -14,13 +16,16 @@ const footerLinks = [
 
 function Footer() {
   const location = useLocation()
+  const activeHomeSection = useHomeActiveSection()
+  const handleHomeClick = useHomeNavigation()
 
   return (
-    <footer className="border-t border-border">
+    <footer className="site-chrome border-t border-border bg-background">
       <Container>
         <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
           <Link
             to="/"
+            onClick={handleHomeClick}
             className="font-display text-lg font-semibold text-primary"
           >
             NKV<span className="text-accent">.</span>
@@ -30,12 +35,13 @@ function Footer() {
             className="flex items-center gap-5 text-sm text-secondary"
           >
             {footerLinks.map((link) => {
-              const isActive = isNavLinkActive(link, location)
+              const isActive = isNavLinkActive(link, location, activeHomeSection)
 
               return (
                 <Link
                   key={link.label}
                   to={link.to}
+                  onClick={link.to === '/' ? handleHomeClick : undefined}
                   aria-current={
                     isActive ? (link.section ? 'location' : 'page') : undefined
                   }

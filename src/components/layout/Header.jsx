@@ -3,6 +3,8 @@ import Container from './Container'
 import { useEffect, useRef, useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from '../../theme/ThemeContext'
+import { useHomeNavigation } from '../../hooks/useHomeNavigation'
+import { useHomeActiveSection } from '../../hooks/useHomeActiveSection'
 import { isNavLinkActive } from '../../utils/navActive'
 
 const navLinks = [
@@ -17,7 +19,9 @@ function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const location = useLocation()
+  const activeHomeSection = useHomeActiveSection()
   const { theme, toggleTheme } = useTheme()
+  const handleHomeClick = useHomeNavigation(() => setIsMenuOpen(false))
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -37,11 +41,12 @@ function Header() {
   }, [isMenuOpen])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
+    <header className="site-chrome sticky top-0 z-40 bg-background/70 backdrop-blur">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
           <Link
             to="/"
+            onClick={handleHomeClick}
             className="font-display text-xl font-semibold tracking-tight text-primary"
           >
             NKV<span className="text-accent">.</span>
@@ -52,12 +57,13 @@ function Header() {
               className="hidden items-center gap-5 text-sm font-medium md:flex"
             >
               {navLinks.map((link) => {
-                const isActive = isNavLinkActive(link, location)
+                const isActive = isNavLinkActive(link, location, activeHomeSection)
 
                 return (
                   <Link
                     key={link.label}
                     to={link.to}
+                    onClick={link.to === '/' ? handleHomeClick : undefined}
                     aria-current={
                       isActive ? (link.section ? 'location' : 'page') : undefined
                     }
@@ -117,13 +123,17 @@ function Header() {
         >
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => {
-              const isActive = isNavLinkActive(link, location)
+              const isActive = isNavLinkActive(link, location, activeHomeSection)
 
               return (
                 <Link
                   key={link.label}
                   to={link.to}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={
+                    link.to === '/'
+                      ? handleHomeClick
+                      : () => setIsMenuOpen(false)
+                  }
                   aria-current={
                     isActive ? (link.section ? 'location' : 'page') : undefined
                   }

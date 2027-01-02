@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
+import { getDocumentTop } from '../utils/documentTop'
 
 export function useSectionScroll(ref, hash) {
   const { hash: currentHash, key } = useLocation()
@@ -22,12 +23,8 @@ export function useSectionScroll(ref, hash) {
       const header = document.querySelector('header')
       const offset = (header?.getBoundingClientRect().height ?? 0) + 24
 
-      let documentTop = 0
-      let element = section
-      while (element) {
-        documentTop += element.offsetTop
-        element = element.offsetParent
-      }
+      const documentTop = getDocumentTop(section)
+      if (documentTop === null) return null
 
       return documentTop - offset
     }
@@ -38,7 +35,7 @@ export function useSectionScroll(ref, hash) {
 
       window.scrollTo({
         top: target,
-        behavior: reduceMotion ? 'auto' : 'smooth',
+        behavior: reduceMotion ? 'instant' : 'smooth',
       })
     }
 
@@ -84,15 +81,15 @@ export function useSectionScroll(ref, hash) {
 
       armTimer = window.setTimeout(() => {
         correctionArmed = true
-      }, 600)
+      }, 1200)
 
       settleTimer = window.setTimeout(() => {
         const target = getTargetTop()
         if (target !== null && Math.abs(window.scrollY - target) <= 100) {
-          scrollToSection()
+          window.scrollTo({ top: target, behavior: 'instant' })
         }
         cancelPendingCorrection()
-      }, 900)
+      }, 1300)
     })
 
     return () => {
