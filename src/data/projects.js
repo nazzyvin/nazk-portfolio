@@ -7,6 +7,7 @@ export const projects = [
     summary:
       'BlueFlow is a full-stack task management application built to help users organise their work through multiple task lists and individual tasks. It combines a Django REST Framework backend with a JavaScript and Bootstrap frontend.',
     image: '/projects/blueflow.png',
+    imageCrop: 'center',
     technologies: [
       'Python',
       'Django',
@@ -64,6 +65,7 @@ export const projects = [
     summary:
       'QR Content Extractor is a web application that reads QR codes and barcodes from uploaded images, identifies the type of content they contain, and provides structured results with relevant actions. It combines a FastAPI backend and image-processing tools with a browser-based interface.',
     image: '/projects/qr-content-extractor.png',
+    imageCrop: 'top',
     technologies: [
       'Python',
       'FastAPI',
@@ -123,6 +125,7 @@ export const projects = [
     summary:
       'A multi-page website created to present academic background, learning journey, projects and contact information. The project demonstrates early experience with frontend development, responsive layouts, interactive navigation and client-side form validation.',
     image: '/projects/academic-portfolio.png',
+    imageCrop: 'center',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     repository: 'https://github.com/nazzyvin/academic-portfolio',
     liveUrl: 'https://nazzyvin.github.io/academic-portfolio/',
@@ -136,6 +139,7 @@ export const projects = [
     summary:
       'A completed learning project exploring REST API development with Python and FastAPI. It models a simple library system with API routes for managing users, books and borrowing records.',
     image: '/projects/library-management-api.png',
+    imageCrop: 'center',
     technologies: ['Python', 'FastAPI', 'Pydantic'],
     repository: 'https://github.com/nazzyvin/python_project/tree/main/library_api',
     liveUrl: null,
