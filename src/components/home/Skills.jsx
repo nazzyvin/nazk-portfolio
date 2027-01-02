@@ -1,12 +1,7 @@
 import { skillGroups } from '../../data/skills'
 import { useRef } from 'react'
 import { useSectionScroll } from '../../hooks/useSectionScroll'
-import { SiPython } from 'react-icons/si'
-import { SiHtml5 } from 'react-icons/si'
-import { SiCss } from 'react-icons/si'
-import { SiJavascript } from 'react-icons/si'
-import { SiGit } from 'react-icons/si'
-import { SiGithub } from 'react-icons/si'
+import { SiPython, SiHtml5, SiCss, SiJavascript, SiGit, SiGithub } from 'react-icons/si'
 
 function getIcon(name) {
   const map = {
@@ -18,7 +13,7 @@ function getIcon(name) {
     GitHub: SiGithub,
   }
   const Icon = map[name]
-  return Icon ? <Icon aria-hidden="true" className="w-4 h-4 text-current" /> : null
+  return Icon ? <Icon aria-hidden="true" className="w-4.5 h-4.5" /> : null
 }
 
 function Skills() {
@@ -38,23 +33,20 @@ function Skills() {
       >
         Technical Skills
       </h2>
-      <div className="flex flex-col gap-6 md:flex-row md:gap-8">
-        {skillGroups.map((group, groupIndex) => (
+      <div className="flex flex-col gap-4">
+        {skillGroups.map((group) => (
           <div
             key={group.title}
-            className="w-full md:w-auto border-l-2 border-border border-t-0 border-b-0 py-3"
+            className="flex items-center justify-between gap-4 border-l-2 border-border pl-4"
           >
-            <span className="font-display text-xl font-semibold tracking-tight text-primary pr-4">
+            <span className="font-display text-base font-semibold text-primary min-w-[120px]">
               {group.title}
             </span>
-            <hr
-              className="md:h-0.5 md:w-full md:mx-4 border-border"
-            />
-            <div className="flex flex-wrap gap-2">
-              {group.skills.map((skill, skillIndex) => (
+            <div className="flex flex-wrap gap-3">
+              {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="flex items-center gap-1.5 text-secondary text-xs font-mono tracking-[0.18em]"
+                  className="flex items-center gap-1.5 text-sm text-secondary"
                 >
                   {getIcon(skill)}
                   <span>{skill}</span>
